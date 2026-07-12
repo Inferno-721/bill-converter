@@ -3,9 +3,6 @@ from pydantic import BaseModel, Field, field_validator
 from datetime import date
 
 
-# -----------------------------
-# Seller Details
-# -----------------------------
 class Seller(BaseModel):
     name: str
     address: str
@@ -15,9 +12,6 @@ class Seller(BaseModel):
     gst: Optional[str] = None
 
 
-# -----------------------------
-# Customer Details
-# -----------------------------
 class Customer(BaseModel):
     name: str
     address: str
@@ -27,18 +21,12 @@ class Customer(BaseModel):
     dl_no: Optional[str] = None
 
 
-# -----------------------------
-# Invoice Metadata
-# -----------------------------
 class InvoiceMeta(BaseModel):
     invoice_number: str
     invoice_date: date
     invoice_group: Optional[str] = None
 
 
-# -----------------------------
-# Line Item
-# -----------------------------
 class InvoiceItem(BaseModel):
     part_name: str
     hsn_code: Optional[str] = None
@@ -59,9 +47,6 @@ class InvoiceItem(BaseModel):
         return v
 
 
-# -----------------------------
-# Totals
-# -----------------------------
 class InvoiceTotals(BaseModel):
     basic_total: Optional[float] = 0.0
     discount_total: Optional[float] = 0.0
@@ -77,9 +62,6 @@ class InvoiceTotals(BaseModel):
         return v
 
 
-# -----------------------------
-# Bank Details
-# -----------------------------
 class BankDetails(BaseModel):
     bank_name: Optional[str] = None
     account_name: Optional[str] = None
@@ -88,9 +70,6 @@ class BankDetails(BaseModel):
     upi: Optional[str] = None
 
 
-# -----------------------------
-# Full Invoice Schema
-# -----------------------------
 class Invoice(BaseModel):
     seller: Seller
     customer: Customer
@@ -101,19 +80,11 @@ class Invoice(BaseModel):
 
     @property
     def computed_total(self) -> float:
-        """
-        Dynamically compute total from items.
-        Useful for validation.
-        """
         return sum(item.amount for item in self.items)
 
     def validate_totals(self):
-        """
-        Cross-check extracted total with computed total.
-        """
         computed = round(self.computed_total, 2)
         extracted = round(self.totals.invoice_total, 2)
-
         if computed != extracted:
             raise ValueError(
                 f"Total mismatch: computed={computed}, extracted={extracted}"

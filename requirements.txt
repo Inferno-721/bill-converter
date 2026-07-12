@@ -1,16 +1,21 @@
-# UI
-streamlit==1.33.0
+# Core
+pdfplumber
+pypdf
+jinja2
+xhtml2pdf
+python-dotenv
+pydantic
 
-# PDF text extraction
-pdfplumber==0.11.0
-pypdf==4.2.0
+# API & AI
+fastapi
+uvicorn
+python-multipart
+google-generativeai
+requests
 
-# Template rendering
-jinja2==3.1.4
+# Data & Excel
+pandas
+openpyxl
 
-# HTML → PDF
-xhtml2pdf==0.2.16
-
-# Utilities
-python-dotenv==1.0.1
-pydantic==2.7.1
+# Frontend
+streamlit
