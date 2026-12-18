@@ -4,6 +4,7 @@ FastAPI backend for invoice extraction.
 import os
 import shutil
 import logging
+import uuid
 
 from dotenv import load_dotenv
 from fastapi import FastAPI, UploadFile, File, Form, HTTPException
@@ -37,13 +38,29 @@ TEMP_DIR = os.path.join(os.path.dirname(os.path.dirname(__file__)), "output")
 os.makedirs(TEMP_DIR, exist_ok=True)
 
 
+ALLOWED_SUFFIXES = {".pdf", ".png", ".jpg", ".jpeg"}
+
+
+def _temp_name(upload_name: str | None) -> str:
+    """Server-generated temp file name.
+
+    The client's filename is never used as a path: it could contain "../" or be absolute,
+    and the file is deleted afterwards. Only a known extension is kept, because OCR.space
+    detects the file type from it.
+    """
+    suffix = os.path.splitext(upload_name or "")[1].lower()
+    if suffix not in ALLOWED_SUFFIXES:
+        suffix = ".pdf"
+    return f"temp_{uuid.uuid4().hex}{suffix}"
+
+
 @app.post("/extract")
 async def extract_invoice(
     file: UploadFile = File(...),
     use_gemini: bool = Form(False),
     gemini_key: str = Form(None),
 ):
-    temp_path = os.path.join(TEMP_DIR, f"temp_{file.filename}")
+    temp_path = os.path.join(TEMP_DIR, _temp_name(file.filename))
     logger.info(f"Received file: {file.filename} | Gemini: {use_gemini}")
 
     try:
