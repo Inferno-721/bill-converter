@@ -5,6 +5,7 @@ import os
 import shutil
 import logging
 
+from dotenv import load_dotenv
 from fastapi import FastAPI, UploadFile, File, Form, HTTPException
 
 from backend.extractor import (
@@ -23,6 +24,9 @@ logging.basicConfig(
     handlers=[logging.StreamHandler()],
 )
 logger = logging.getLogger("API")
+
+# Read OCR_SPACE_API_KEY (and other settings) from a local .env file if present.
+load_dotenv()
 
 # ---------------------------------------------------------------------------
 # App

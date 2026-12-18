@@ -7,3 +7,5 @@ __pycache__/
 logs/
 output/
 *.log
+.venv/
+.pytest_cache/
