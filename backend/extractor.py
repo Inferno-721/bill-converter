@@ -1,6 +1,7 @@
 """
 Extraction module: handles PDF text extraction, OCR fallback, Gemini AI, and regex parsing.
 """
+import os
 import re
 import json
 import logging
@@ -40,9 +41,14 @@ def extract_pdf_text(file_path: str) -> str:
 # ---------------------------------------------------------------------------
 def extract_with_ocr_space(
     filename: str,
-    api_key: str = "K81675326288957",
+    api_key: str | None = None,
     language: str = "eng",
 ) -> str:
+    api_key = api_key or os.getenv("OCR_SPACE_API_KEY")
+    if not api_key:
+        logger.warning("OCR_SPACE_API_KEY is not set; skipping OCR fallback.")
+        return ""
+
     logger.info("Starting OCR.space extraction...")
     payload = {
         "isOverlayRequired": False,

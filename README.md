@@ -16,6 +16,24 @@ python run.py api   # Backend only  (http://localhost:8000)
 python run.py ui    # Frontend only (http://localhost:8501)
 ```
 
+## Configuration
+
+The OCR fallback (used for scanned PDFs) needs a free [OCR.space](https://ocr.space/ocrapi) key:
+
+```bash
+cp .env.example .env   # then set OCR_SPACE_API_KEY
+```
+
+Without a key, scanned PDFs that have no text layer return a clear error instead of calling OCR.
+The Gemini key for Pro mode is entered in the UI and is not stored.
+
+## Tests
+
+```bash
+pip install pytest
+pytest
+```
+
 ## Project Structure
 
 ```
