@@ -30,7 +30,7 @@ The Gemini key for Pro mode is entered in the UI and is not stored.
 ## Tests
 
 ```bash
-pip install pytest
+pip install pytest httpx
 pytest
 ```
 
